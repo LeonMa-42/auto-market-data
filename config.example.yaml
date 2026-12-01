@@ -1,0 +1,48 @@
+# 复制此文件为 config.yaml 并填入真实配置（config.yaml 已被 .gitignore 忽略）
+
+database:
+  host: "192.168.2.2"
+  port: 8436
+  dbname: "ghostfoliodb"
+  user: "ghostfoliouser"
+  password: "YOUR_DB_PASSWORD"
+
+fuyao:
+  base_url: "https://fuyao.aicubes.cn"
+  api_key: "YOUR_FUYAO_API_KEY"
+  timeout_seconds: 15
+
+ghostfolio:
+  base_url: "http://192.168.2.2:8435"
+  # 账户 Security Token，程序会自动调用 /api/v1/auth/anonymous 换取临时 JWT
+  access_token: "YOUR_GHOSTFOLIO_TOKEN"
+  timeout_seconds: 15
+
+schedule:
+  timezone: "Asia/Shanghai"
+  # 每日自动执行时间 (24小时制 HH:MM)
+  daily_time: "21:30"
+  # 未获取到当日净值时的重试间隔（分钟）
+  retry_interval_minutes: 30
+  # 最大重试次数（默认 6 次，约覆盖到次日 00:30）
+  max_retries: 6
+  # 是否跳过周末及中国法定节假日
+  skip_non_trading_days: true
+  # QDII 基金净值公布延迟的交易日数（默认 T+2，即延迟 2 个交易日）
+  qdii_delay_trading_days: 2
+
+storage:
+  # 本地 SQLite 数据库路径，用于缓存基金元信息（是否 QDII）和已同步净值日期，避免重复拉取
+  sqlite_path: "data/state.db"
+  # 基金元信息缓存有效期（天）
+  metadata_ttl_days: 30
+
+filters:
+  # 精确排除的 Ghostfolio symbol（如 ["GF_CASH"]），目前留空即可
+  exclude_symbols: []
+  # 按前缀排除（如 ["CUSTOM_"]），目前留空即可
+  exclude_prefixes: []
+
+# 开启 debug 模式后，会打印数据库查询、Fuyao 请求/响应、Ghostfolio 认证/写入的详细日志（敏感凭据已脱敏）
+debug: false
+log_level: "INFO"

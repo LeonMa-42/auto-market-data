@@ -1,0 +1,12 @@
+services:
+  auto-market-data:
+    build: .
+    container_name: auto-market-data
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - CONFIG_PATH=/app/config.yaml
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data
+    command: ["daemon"]
