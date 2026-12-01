@@ -12,7 +12,6 @@ __pycache__
 **/*.log
 tests
 README.md
-需求.md
 config.example.yaml
 config.yaml
 .env
